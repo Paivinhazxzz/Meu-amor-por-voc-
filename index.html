@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jean & Maria 💫</title>
+
+<link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/833/833300.png">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap');
+
+body {
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  color:#f5f0e6;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  overflow-x:hidden;
+  min-height:200vh;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)),
+    url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzMjA4OXwwfDF8c2VhcmNofDJ8fHN0YXJzfGVufDB8fHx8MTY5Nzk4Mjg1MA&ixlib=rb-4.0.3&q=80&w=1080")
+    no-repeat center center fixed;
+  background-size: cover;
+  position: relative;
+}
+
+h1 {
+  font-family:'Great Vibes', cursive;
+  font-size:3em;
+  color:#4da6ff;
+  margin-bottom:10px;
+  text-shadow:0 0 15px #4da6ff80;
+  animation:glow 2.5s ease-in-out infinite alternate;
+  z-index:2;
+}
+
+@keyframes glow{
+0%{text-shadow:0 0 10px #4da6ff80;}
+50%{text-shadow:0 0 25px #80c1ffb3,0 0 40px #4da6ff80;}
+100%{text-shadow:0 0 10px #4da6ff80;}
+}
+
+#counter{
+  font-size:1.8em;
+  font-weight:500;
+  margin-top:15px;
+  color:#ffffff;
+  text-shadow:0 0 10px #000;
+  z-index:2;
+  animation:counterGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes counterGlow{
+0%{text-shadow:0 0 10px #4da6ff80;}
+50%{text-shadow:0 0 20px #3399ff,0 0 30px #80c1ff;}
+100%{text-shadow:0 0 10px #4da6ff80;}
+}
+
+#romantic-text{
+  max-width:800px;
+  margin:30px auto;
+  font-size:1.1em;
+  line-height:1.7;
+  color:#d9eaff;
+  text-shadow:0 0 10px #4da6ff80;
+  white-space: pre-line;
+  z-index:2;
+  opacity:0;
+  transform:translateY(30px);
+  animation:fadeInUp 3s ease-out forwards;
+}
+
+@keyframes fadeInUp{
+0%{opacity:0;transform:translateY(30px);}
+50%{opacity:0.5;transform:translateY(15px);}
+100%{opacity:1;transform:translateY(0);}
+}
+
+.slideshow-container{
+  position:relative;
+  width:250px;
+  height:250px;
+  margin-top:20px;
+  overflow:hidden;
+  border-radius:20px;
+  box-shadow:0 0 20px #4da6ff80;
+  z-index:2;
+}
+
+.slideshow-container img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  position:absolute;
+  top:0;
+  left:0;
+  opacity:0;
+  transform:scale(1);
+  transition:opacity 1s ease-in-out, transform 4s ease-in-out;
+}
+
+.slideshow-container img.active{
+  opacity:1;
+  transform:scale(1.1);
+}
+
+.controls{
+  margin-top:10px;
+  z-index:2;
+}
+
+.controls button{
+  background-color:#3399ff;
+  border:none;
+  color:white;
+  padding:8px 12px;
+  margin:0 5px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:1em;
+  transition: background 0.3s, box-shadow 0.6s;
+  animation:buttonGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes buttonGlow{
+0%{box-shadow:0 0 5px #80c1ff80;}
+50%{box-shadow:0 0 15px #3399ff,0 0 25px #80c1ff;}
+100%{box-shadow:0 0 5px #80c1ff80;}
+}
+
+.controls button:hover{background-color:#4da6ff;}
+
+iframe{
+  position:fixed;
+  bottom:-100px;
+  left:0;
+  width:1px;
+  height:1px;
+  opacity:0;
+  pointer-events:none;
+}
+
+.heart{
+  position:absolute;
+  color:#3399ff;
+  animation:floatUp 6s ease-in infinite;
+  opacity:0.6;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(100vh) scale(0.5);opacity:0;}
+50%{opacity:1;}
+100%{transform:translateY(-10vh) scale(1.2);opacity:0;}
+}
+
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  opacity:0;
+  animation:twinkle linear infinite;
+  z-index:1;
+}
+
+@keyframes twinkle{
+0%,100%{opacity:0;}
+50%{opacity:1;}
+}
+
+@media (max-width:600px){
+  h1{font-size:2.2em;}
+  #romantic-text{font-size:1em;padding:0 10px;}
+  .slideshow-container{width:200px;height:200px;}
+}
+</style>
+</head>
+<body>
+<h1>Jean & Maria 💙</h1>
+<p>Estamos juntos há...</p>
+<div id="counter"></div>
+
+<p id="romantic-text">
+Desde que você entrou na minha vida, tudo ganhou mais cor, mais sentido e mais calma. 
+O que antes era apenas rotina, agora é motivo para sorrir. Seu jeito, seu olhar, sua voz — tudo em você me encanta de um jeito que não consigo explicar, só sentir.
+
+Eu te amo não apenas pelo que você é, mas pelo que sou quando estou com você. 
+Com você, aprendi que o amor verdadeiro é leve, é parceria, é cuidado nos pequenos gestos.
+
+Quero estar ao seu lado em cada passo, em cada sonho, em cada recomeço. 
+Porque amar você é o melhor acerto que a vida já me deu. ❤️
+</p>
+
+<div class="slideshow-container">
+<img src="nos2.jpg" class="active" alt="Jean e Maria">
+<img src="nos0.jpg" alt="Jean e Maria">
+<img src="nos1.jpg" alt="Jean e Maria">
+<img src="nos3.jpg" alt="Jean e Maria">
+<img src="nos4.jpg" alt="Jean e Maria">
+</div>
+
+<div class="controls">
+<button id="prev">⬅️ Anterior</button>
+<button id="next">➡️ Próximo</button>
+<button id="toggle-music">⏸️ Pausar Música</button>
+</div>
+
+<iframe id="music" src="https://www.youtube.com/embed/JC2yu2a9sHk?autoplay=1&loop=1&playlist=JC2yu2a9sHk" allow="autoplay"></iframe>
+
+<script>
+// Contador
+const startDate=new Date("2024-12-06");
+function updateCounter(){
+  const now=new Date();
+  const diff=now-startDate;
+  const days=Math.floor(diff/(1000*60*60*24));
+  const months=Math.floor(days/30.44);
+  const years=Math.floor(days/365);
+  let message=`${days} dias de amor 💕`;
+  if(years>=1)message=`${years} ano${years>1?'s':''}, ${months%12} mês(es) e ${days%30} dia(s) juntos 💫`;
+  document.getElementById("counter").innerText=message;
+}
+updateCounter();
+setInterval(updateCounter,60000);
+
+// Corações animados
+setInterval(()=>{
+  const heart=document.createElement('div');
+  heart.classList.add('heart');
+  heart.innerHTML='💙';
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.fontSize=Math.random()*24+12+'px';
+  heart.style.animationDuration=5+Math.random()*3+'s';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),8000);
+},800);
+
+// Slideshow
+const slides=document.querySelectorAll('.slideshow-container img');
+let current=0;
+let autoSlide=setInterval(nextSlide,4000);
+function showSlide(index){
+  slides.forEach((slide,i)=>slide.classList.toggle('active',i===index));
+  current=index;
+}
+function nextSlide(){showSlide((current+1)%slides.length);}
+function prevSlide(){showSlide((current-1+slides.length)%slides.length);}
+document.getElementById('next').addEventListener('click',()=>{nextSlide();resetAutoSlide();});
+document.getElementById('prev').addEventListener('click',()=>{prevSlide();resetAutoSlide();});
+function resetAutoSlide(){clearInterval(autoSlide);autoSlide=setInterval(nextSlide,4000);}
+
+// Música
+let musicPlaying=true;
+const musicFrame=document.getElementById('music');
+document.getElementById('toggle-music').addEventListener('click',()=>{
+  if(musicPlaying){musicFrame.src="";musicPlaying=false;document.getElementById('toggle-music').innerText="▶️ Tocar Música";}
+  else{musicFrame.src="https://www.youtube.com/embed/JC2yu2a9sHk?autoplay=1&loop=1&playlist=JC2yu2a9sHk";musicPlaying=true;document.getElementById('toggle-music').innerText="⏸️ Pausar Música";}
+});
+
+// Estrelas em parallax
+for(let i=0;i<100;i++){
+  const star=document.createElement('div');
+  star.classList.add('star');
+  star.style.top=Math.random()*100+'vh';
+  star.style.left=Math.random()*100+'vw';
+  star.style.width=star.style.height=Math.random()*2+1+'px';
+  star.style.animationDuration=3+Math.random()*5+'s';
+  document.body.appendChild(star);
+}
+
+window.addEventListener('scroll',()=>{
+  const stars=document.querySelectorAll('.star');
+  stars.forEach((s,index)=>{
+    const speed=(index%5+1)/10;
+    s.style.transform=`translateY(${window.scrollY*speed}px)`;
+  });
+});
+</script>
+</body>
+</html>
